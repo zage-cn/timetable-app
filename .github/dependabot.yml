@@ -4,16 +4,28 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
     commit-message:
       prefix: "build"
+    # AGP / Kotlin / AndroidX 的跨大版本升级需要配套适配，交给人工，
+    # 否则 Dependabot 会持续产出无法通过 CI 的 PR。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       androidx:
         patterns:
           - "androidx.*"
+        update-types:
+          - "minor"
+          - "patch"
       kotlin:
         patterns:
           - "org.jetbrains.kotlin*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
