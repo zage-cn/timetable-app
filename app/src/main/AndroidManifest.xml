@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      权限（S-29 最小化）：只申请 INTERNET。
+      加载教务页面是 WebView 的最低要求；不申请存储写权限（导出走 MediaStore/SAF）、
+      不申请通知、位置、设备标识、应用列表、无障碍等任何权限。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      审计 R-01：这里刻意**不写** android:debuggable。
+      该属性由构建类型决定（debug=true / release=false），在清单里写死会被 AGP 覆盖，
+      反而给人「已经修好了」的错觉。真正的卡点是 build.gradle.kts 里的
+      verifyReleaseHardening 任务：release 清单出现 debuggable="true" 直接构建失败。
+      发布包必须走 release 变体 + 独立发布密钥库（v2+v3+v4 签名，见 app/build.gradle.kts）。
+    -->
+    <application
+        android:name=".TimetableApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_app_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TimetableApp"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="s">
+
+        <!--
+          审计 R-10：主界面必须 exported（桌面图标靠它拉起），但暴露面保持在最小：
+          只声明 MAIN/LAUNCHER，不声明任何 data scheme / host，不接收外部 Intent 附加数据。
+          MainActivity 里也不读 getIntent()，将来若加深链入口，必须对 scheme/host/path
+          做白名单校验，禁止把外部传入的地址直接交给 WebView 加载。
+        -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          抓取页（整合新增）：不对外导出，只能从课表页进入。
+          configChanges 避免旋转时重建 Activity 导致 WebView 重刷登录页。
+        -->
+        <activity
+            android:name=".webimport.CourseWebActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+
+</manifest>

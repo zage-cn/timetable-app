@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  allowBackup=false 之外的第二道保险：
+  即使某些厂商 ROM 忽略 allowBackup，也显式排除全部本地数据（S-20）。
+-->
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="." />
+    <exclude
+        domain="database"
+        path="." />
+    <exclude
+        domain="sharedpref"
+        path="." />
+    <exclude
+        domain="external"
+        path="." />
+</full-backup-content>

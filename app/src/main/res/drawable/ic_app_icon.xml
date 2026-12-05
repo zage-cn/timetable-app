@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自绘应用图标：蓝底 + 白色课表格子 + 三条横线。
+  刻意不使用任何学校名称、校徽、校色体系（S-36 / D7）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,32h52v50h-52z" />
+
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M28,32h52v10h-52z" />
+
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M43,32h4v50h-4z" />
+
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M28,52h52v3h-52z" />
+
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M28,66h52v3h-52z" />
+</vector>

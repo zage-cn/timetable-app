@@ -1,0 +1,32 @@
+name: 功能建议
+description: 想要的新功能或改进
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在什么情况下遇到了什么问题？先讲场景，再讲方案。
+      placeholder: 例如：我一周有两门课在不同教室交替上，现在只能建两条课，改起来很麻烦……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望它怎么工作
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 这个建议是否需要新增权限或第三方依赖
+      description: 本项目目前只声明 INTERNET 权限、不引入任何第三方 SDK，涉及这两项的改动需要先讨论
+      options:
+        - 不需要，纯本地逻辑
+        - 需要新增权限（请在下方说明理由）
+        - 需要引入第三方依赖（请在下方说明理由）
+        - 不确定
+    validations:
+      required: true

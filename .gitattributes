@@ -1,0 +1,18 @@
+# 统一换行符，避免 Windows 上 clone 后 gradlew / *.bat 报 \r 错误
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+gradlew text eol=lf
+
+# 二进制文件不做换行转换
+*.jar   binary
+*.jks   binary
+*.keystore binary
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.apk   binary
+*.aab   binary
+*.zip   binary

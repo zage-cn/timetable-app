@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      S-29 权限最小化：只申请「网络访问」。
+      不申请：存储写权限、读取通话状态、应用列表、无障碍、设备唯一标识（IMEI/OAID）。
+      注意：INTERNET 是加载教务网页的最低要求，无法用其他方式替代。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      整合说明：原模块自带的 demo Activity 已移除（它声明了 LAUNCHER，
+      并入宿主后会多出一个桌面图标）。宿主 app 的 .webimport.CourseWebActivity
+      是正式入口，直接复用本模块的 CourseWebView。
+    -->
+    <application />
+
+</manifest>

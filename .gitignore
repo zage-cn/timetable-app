@@ -1,0 +1,25 @@
+# 发布密钥库与口令绝不能进版本库（审计 R-01）
+keystore.properties
+*.jks
+*.keystore
+
+# 本机 SDK 路径
+local.properties
+
+# 构建产物
+build/
+.gradle/
+.kotlin/
+*.iml
+.idea/
+captures/
+
+# 发布产物：走 Releases，不进版本库（二进制进 git 历史会永久膨胀且无法瘦身）
+*.apk
+*.aab
+*.zip
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.log

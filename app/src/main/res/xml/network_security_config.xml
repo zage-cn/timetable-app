@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置（S-01）
+
+  1. 全局禁止明文 HTTP：cleartextTrafficPermitted="false"，
+     任何 http:// 请求在系统层就失败，不依赖业务代码自觉。
+  2. 只信任系统根证书：不添加 <certificates src="user" />。
+     用户装的根证书会把「中间人抓包」变成「合法证书」，对本应用不可接受。
+  3. 学校域名无法在这里写死（D1：不预置任何学校），运行时的域名约束由
+     CourseWebView 的 DomainWhitelist 负责：只允许 https + 白名单内域名，
+     证书错误一律 cancel（S-02）。两层叠加：系统层禁明文，应用层限域名。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

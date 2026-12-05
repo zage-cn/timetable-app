@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  S-01 全局禁止明文 HTTP。
+  宿主 App 的 <application> 里需要加一行：
+      android:networkSecurityConfig="@xml/network_security_config"
+      android:usesCleartextTraffic="false"
+  只信任系统根证书，不添加 <certificates src="user" />：
+  用户安装的根证书会把「中间人抓包」变成「合法证书」，对本应用是不可接受的风险。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

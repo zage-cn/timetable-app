@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_auto_import"
+        android:checkable="true"
+        android:title="@string/fetch_auto"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reload"
+        android:title="@string/fetch_reload"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_edu_only"
+        android:checkable="true"
+        android:title="@string/fetch_edu_only"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_school_entry"
+        android:title="@string/fetch_school_entry"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_clear_session"
+        android:title="@string/fetch_clear_session"
+        app:showAsAction="never" />
+
+</menu>

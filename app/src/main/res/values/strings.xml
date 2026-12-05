@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">课表夹</string>
+
+    <!-- 隐私提示：常驻文案（需求 5） -->
+    <string name="local_only_notice">数据仅保存在本机，更换设备需要重新导入课表。</string>
+
+    <!-- 课表网格 -->
+    <string name="column_time">节次</string>
+    <string name="week_label">第 %1$d 周 · 共 %2$d 周</string>
+    <string name="prev_week">◀</string>
+    <string name="next_week">▶</string>
+    <string name="parity_all">全部</string>
+    <string name="parity_odd">单周</string>
+    <string name="parity_even">双周</string>
+    <string name="conflict_notice">有 %1$d 处时间冲突（同一时间排了两门课），点开课程可修改</string>
+
+    <!-- 空态 -->
+    <string name="empty_title">还没有课程</string>
+    <string name="empty_this_week_title">这一周没有课</string>
+    <string name="empty_desc">可以手动添加课程，或从本地 JSON 文件导入。</string>
+    <string name="empty_this_week">这一周没有课，换个周次看看。</string>
+    <string name="empty_action">手动添加</string>
+    <string name="empty_no_course">当前还没有课程</string>
+
+    <!-- 菜单 -->
+    <string name="menu_courses">课程列表</string>
+    <string name="menu_settings">开学设置</string>
+    <string name="menu_import">导入课表</string>
+    <string name="menu_export">导出课表</string>
+    <string name="menu_clear">清空课表</string>
+    <string name="action_add_course">添加课程</string>
+
+    <!-- 教务抓取（整合新增） -->
+    <string name="menu_fetch">打开教务抓取课表</string>
+    <string name="fetch_title">打开教务抓取课表</string>
+    <string name="fetch_env_notice">网页由学校教务系统提供，请在本页手动登录。应用不代填、不保存账号密码；登录态只留到本次抓取结束——导入完成或切到后台 1 分钟后自动清除。</string>
+    <string name="fetch_auto">进入课表页自动抓取</string>
+    <string name="fetch_auto_on">已开启：页面加载完成后会自动尝试抓取一次</string>
+    <string name="fetch_auto_off">已关闭：请进入课表页后点右下角「导入课表」</string>
+    <string name="fetch_auto_paused_empty">这一页没有课表，自动抓取已暂停。请进入课表页后点「导入课表」</string>
+    <string name="fetch_auto_paused_error">自动抓取未成功，已暂停。请手动点「导入课表」</string>
+    <string name="fetch_clear_session">退出并清除登录</string>
+    <string name="fetch_school_entry">设置教务入口</string>
+    <string name="fetch_reload">重新加载教务页面</string>
+    <string name="fetch_entry_title">教务系统入口地址</string>
+    <string name="fetch_entry_hint">https://jw.example.edu.cn/</string>
+    <string name="fetch_entry_message">只允许 https 的学校教务地址。应用不预置任何学校，也不代填账号密码。默认只接受教育域名（.edu.cn / .ac.uk 等），可在菜单里关闭。</string>
+    <string name="fetch_entry_invalid">请输入以 https:// 开头的完整地址（教务系统的课表页或首页）</string>
+    <string name="fetch_entry_probing">正在校验证书…</string>
+    <string name="fetch_entry_not_edu">%1$s 不是教育机构域名。若这确实是学校地址，请先在菜单里关闭「仅允许教育域名」。</string>
+    <string name="fetch_entry_confirm_title">确认访问目标</string>
+    <string name="fetch_entry_confirm_host">目标域名：%1$s</string>
+    <string name="fetch_entry_confirm_issuer">证书颁发者：%1$s</string>
+    <string name="fetch_entry_confirm_fingerprint">证书指纹：%1$s…</string>
+    <string name="fetch_entry_confirm_expire">证书有效期至：%1$s</string>
+    <string name="fetch_entry_confirm_nocert">没能取到证书信息（对方可能拒绝了探测请求）。首次加载时仍会记录证书指纹。</string>
+    <string name="fetch_entry_confirm_non_edu">⚠ 这不是教育机构域名。请确认地址来自学校官方通知，而不是「教务系统升级，请在新地址登录」这类消息。</string>
+    <string name="fetch_entry_confirm_ok">确认，就是这里</string>
+    <string name="fetch_edu_only">仅允许教育域名</string>
+    <string name="fetch_edu_only_on">已开启：只接受 .edu.cn / .ac.uk 这类教育域名入口</string>
+    <string name="fetch_edu_only_off">已关闭：可以录入任意 https 域名，请自行核对证书颁发者</string>
+    <string name="fetch_edu_only_notice">当前入口 %1$s 不是教育域名，建议改回学校官方地址</string>
+    <string name="fetch_host_unknown">当前页面：—</string>
+    <string name="fetch_host_edu">当前页面：%1$s（教育域名）</string>
+    <string name="fetch_host_non_edu">当前页面：%1$s（非教育域名，请确认）</string>
+    <string name="fetch_saved">已保存教务入口</string>
+    <string name="fetch_saving">正在解析并加密保存…</string>
+    <string name="fetch_saved_result">已保存 %1$d 门课程（新增 %2$d、更新 %3$d）</string>
+    <string name="fetch_term_hint">提醒：开学第一周周一用的是本地设置。如果和学校校历不一致，请到「开学设置」改一次，否则「当前第几周」会偏</string>
+    <string name="fetch_empty">没在当前页面找到课表。请先登录，再点进「我的课表」，等课表显示完整后点「导入课表」。</string>
+    <string name="fetch_session_cleared">登录信息已清除</string>
+    <string name="fetch_session_clearing">正在清除登录信息…</string>
+    <string name="fetch_session_cleared_auto">已切到后台较久，登录信息已自动清除</string>
+    <string name="fetch_session_partial">已尝试清除，但有一项未能确认，请再点一次</string>
+    <string name="fetch_need_login">当前页面还没加载完成，请稍候</string>
+    <string name="fetch_result_refreshed">课表已更新，已刷新到最新导入结果</string>
+
+    <!-- 课程编辑 -->
+    <string name="course_add">新增课程</string>
+    <string name="course_edit">修改课程</string>
+    <string name="hint_name">课程名</string>
+    <string name="hint_teacher">教师（可选）</string>
+    <string name="hint_location">教室（可选）</string>
+    <string name="hint_weeks">周次（如 1-16、1-8,10-16、1-15单）</string>
+    <string name="hint_note">备注（可选）</string>
+    <string name="label_day">星期</string>
+    <string name="label_start_slot">开始节次</string>
+    <string name="label_end_slot">结束节次</string>
+    <string name="slot_label">第%1$d节 %2$s-%3$s</string>
+    <string name="multi_session_hint">这门课有多个上课时段，此处的星期与节次只修改第一个时段，其余保持不变。</string>
+    <string name="error_name_required">请填写课程名</string>
+    <string name="error_slot_order">结束节次不能早于开始节次</string>
+    <string name="error_weeks">周次无法识别，请写成 1-16、1-8,10-16 或 1-15单</string>
+
+    <!-- 通用动作 -->
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_clear">清空</string>
+    <string name="action_continue">继续</string>
+    <string name="saved">已保存</string>
+
+    <!-- 删除 / 清空 -->
+    <string name="delete_title">删除课程</string>
+    <string name="delete_message">确定删除《%1$s》？</string>
+    <string name="deleted">已删除</string>
+    <string name="clear_title">清空课表</string>
+    <string name="clear_message">将删除本机全部课表数据（当前 %1$d 门课程），且无法恢复。确定继续？</string>
+    <string name="clear_done">已清空本机课表</string>
+    <string name="clear_failed">清空失败，请重试</string>
+
+    <!-- 课程列表 -->
+    <string name="course_count">共 %1$d 门课程</string>
+    <string name="course_list_hint">点击修改，长按删除</string>
+
+    <!-- 学期设置 -->
+    <string name="term_settings_title">开学设置</string>
+    <string name="hint_term_name">学期名称</string>
+    <string name="label_start_date">开学第一周周一</string>
+    <string name="hint_total_weeks">总周数（1-30）</string>
+    <string name="error_total_weeks">总周数应在 1-30 之间</string>
+    <string name="term_saved">已更新学期设置</string>
+
+    <!-- 导出 -->
+    <string name="export_title">导出课表</string>
+    <string name="export_teacher">包含教师姓名</string>
+    <string name="export_location">包含教室</string>
+    <string name="export_desc">默认导出脱敏内容：不含教师、教室与来源地址。文件只写到本机共享存储，不会上传；但下载目录不受应用沙箱保护，建议开启口令加密。</string>
+    <string name="export_encrypt">用口令加密（AES-256-GCM，推荐）</string>
+    <string name="export_password_hint">加密口令</string>
+    <string name="export_password_helper">至少 6 位；口令不会保存，忘记后无法还原文件</string>
+    <string name="export_password_too_short">口令至少 %1$d 位</string>
+    <string name="export_plain_title">以明文导出？</string>
+    <string name="export_plain_message">导出的 JSON 是明文，落在下载目录后，同一设备上具备文件读取权限的应用、文件管理器和云同步客户端都能读到课程、教师与教室信息。可以返回上一层勾选「用口令加密」。</string>
+    <string name="export_plain_continue">仍然明文导出</string>
+    <string name="export_to_downloads">保存到下载目录</string>
+    <string name="export_choose_location">选择保存位置</string>
+    <string name="export_success">已导出：%1$s</string>
+    <string name="export_success_generic">已导出到所选位置</string>
+    <string name="export_failed">导出失败：%1$s</string>
+
+    <!-- 导入 -->
+    <string name="import_strategy_title">导入方式</string>
+    <string name="import_strategy_merge">合并（保留我改过的课程）</string>
+    <string name="import_strategy_replace">完全替换当前课表</string>
+    <string name="import_term_mismatch_title">学期不一致</string>
+    <string name="import_term_mismatch_message">当前学期是《%1$s》，导入文件是《%2$s》。继续将完全替换当前课表。</string>
+    <string name="import_success">已导入 %1$d 门课程（新增 %2$d、更新 %3$d、保留已编辑 %4$d）</string>
+    <string name="import_failed">导入失败：%1$s</string>
+
+    <!-- 首次告知（对应产品方案 4.2） -->
+    <string name="onboarding_title">请先读这三句话</string>
+    <string name="onboarding_message">1. 本应用会在本机整理你的课表，所有数据只存在这台设备上，我们没有服务器，任何数据都不会上传。\n\n2. 课表、开学日期与节次时间全部加密保存；学号、课程信息不会以明文写入任何文件。\n\n3. 你可以随时在菜单里清空课表或导出备份；更换设备需要重新导入课表。</string>
+    <string name="onboarding_agree">同意并继续</string>
+    <string name="onboarding_decline">不同意</string>
+
+    <!-- 异常 -->
+    <string name="error_store_corrupted">本地课表无法解密</string>
+    <string name="corrupted_title">本地数据异常</string>
+    <string name="corrupted_message">%1$s\n可以清空本地数据后重新导入课表。</string>
+    <string name="corrupted_rebuild">清空并重建</string>
+    <string name="corrupted_exit">退出</string>
+    <string name="error_load_failed">读取本地课表失败：%1$s</string>
+    <string name="error_save_failed">保存失败：%1$s</string>
+
+    <!-- 签名自校验（审计 R-05） -->
+    <string name="integrity_blocked_title">安装包校验未通过</string>
+    <string name="integrity_blocked_message">%1$s\n\n为防止有人把改过的安装包重新打包分发，本应用只允许官方签名的安装包运行。请从官方渠道重新下载安装。已保存的课表不会受到影响。</string>
+    <string name="integrity_blocked_exit">退出</string>
+
+    <string-array name="weekday_names">
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+        <item>周日</item>
+    </string-array>
+</resources>

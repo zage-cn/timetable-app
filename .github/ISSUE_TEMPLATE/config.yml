@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞（请勿公开）
+    url: https://github.com/zage-cn/timetable-app/security/advisories/new
+    about: 发现安全问题时请走私密报告通道，不要在公开 Issue 里披露细节
+  - name: 使用问题与讨论
+    url: https://github.com/zage-cn/timetable-app/discussions
+    about: 不确定是不是 Bug、想问怎么用，可以先在这里聊

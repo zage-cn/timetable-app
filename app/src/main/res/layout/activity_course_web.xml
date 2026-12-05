@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  抓取页布局：顶部一条工具栏 + 教务 WebView 容器。
+  容器自身带进度条、拦截提示条与右下角「导入课表」按钮，这里不再重复画。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/fetch_title" />
+
+    <!--
+      审计 R-04：地址栏。常显当前页面域名，用户每次跳转都能看见"自己在谁的页面上"，
+      避免在钓鱼站里输入学号密码却毫无察觉。只显示 host，不显示路径与查询串。
+    -->
+    <TextView
+        android:id="@+id/tvHost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceVariant"
+        android:ellipsize="middle"
+        android:fontFamily="monospace"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:singleLine="true"
+        android:text="@string/fetch_host_unknown"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSecondaryContainer"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="@string/fetch_env_notice"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        android:textSize="12sp" />
+
+    <com.local.courseweb.CourseWebView
+        android:id="@+id/courseWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

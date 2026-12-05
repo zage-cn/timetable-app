@@ -1,0 +1,63 @@
+name: Bug 报告
+description: 应用崩溃、显示异常、导入失败等问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 Issue，避免重复。**安全问题请走 SECURITY.md 里的私下报告渠道，不要发在这里。**
+
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本
+      description: 应用内可看到 versionName，或填 Release 里的版本号
+      placeholder: 例如 1.0.1
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 机型与 Android 版本
+      placeholder: 例如 Redmi Note 12 / Android 14
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开应用
+        2. 点右上角菜单 → 导入课表
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有截图或崩溃日志请直接粘贴（注意先打码姓名、学号、学校）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: 安装来源
+      options:
+        - GitHub Releases 下载的 APK
+        - 自己编译的 debug 包
+        - 自己编译的 release 包
+        - 其他（请说明）
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  边到边适配的落点在各自页面的根视图上（见 EdgeToEdge.kt），这一层只负责铺底色，
+  保证 Fragment 还没 attach 的那一瞬间不会闪出别的颜色。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fragment_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface" />

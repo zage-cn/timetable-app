@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 网格几何：时间列 + 7 个星期列，整体横向滚动 -->
+    <dimen name="time_column_width">44dp</dimen>
+    <dimen name="day_column_width">92dp</dimen>
+    <dimen name="slot_row_height">78dp</dimen>
+    <dimen name="header_height">34dp</dimen>
+    <dimen name="block_gap">1.5dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+
+    <!--
+      边到边留白的最小值。正常情况下用系统上报的状态栏/手势条真实高度，
+      但部分 ROM（尤其国内定制系统）会把 insets 报成 0，此时退回到这两个最小留白，
+      保证"内容永远不贴边"这件事不依赖系统是否老实上报。
+    -->
+    <dimen name="edge_min_top">32dp</dimen>
+    <dimen name="edge_min_bottom">20dp</dimen>
+</resources>
