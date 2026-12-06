@@ -13,6 +13,11 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # AGP 必须与 Gradle wrapper 同步升级：单独升 com.android.library
+      # 会把 application 插件一起拉到新版本，构建必然失败（#8 已验证）。
+      - dependency-name: "com.android.application"
+      - dependency-name: "com.android.library"
+      - dependency-name: "com.android.tools.build:gradle"
     groups:
       androidx:
         patterns:
