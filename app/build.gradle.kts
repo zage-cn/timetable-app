@@ -181,7 +181,7 @@ dependencies {
     // 加密：不引入第三方库 —— D 模块已用 Android Keystore + AES-256-GCM（CryptoBox），
     // 属于系统 API，符合方案 S-19 与「第三方 SDK 白名单」要求（S-33）。
 
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     testImplementation("junit:junit:4.13.2")
 }
